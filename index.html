@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E6B3A">
+<meta name="apple-mobile-web-app-title" content="Monte Verde">
+<title>Natal em Monte Verde 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;min-height:100%;}
+  body{background:#2C2C2A;color:#F4F3EF;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:56px 16px 32px;position:relative;overflow-x:hidden;}
+  .serra{position:fixed;left:0;right:0;bottom:0;height:120px;pointer-events:none;}
+  .arvores{position:fixed;right:6px;bottom:0;width:190px;height:120px;pointer-events:none;}
+  .box{width:100%;max-width:380px;position:relative;z-index:1;}
+  .sign{position:relative;background:#1E6B3A;border:2px solid #F4F1E8;box-shadow:0 0 0 3px #1E6B3A;border-radius:7px;padding:10px 16px 12px;margin:0 3px 18px;}
+  .sign .ref{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.5px;color:#D3E9D9;}
+  .sign h1{margin:2px 0 0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:34px;line-height:1.05;color:#fff;}
+  .sign .sub{font-size:12px;color:#E2F0E6;margin-top:2px;}
+  .luzes{position:absolute;left:14px;right:70px;top:-7px;height:10px;
+    background:radial-gradient(circle,#F2B630 0 3px,transparent 3.6px) 0 50%/44px 10px repeat-x,
+               radial-gradient(circle,#E24B4A 0 3px,transparent 3.6px) 11px 50%/44px 10px repeat-x,
+               radial-gradient(circle,#F4F1E8 0 3px,transparent 3.6px) 22px 50%/44px 10px repeat-x,
+               radial-gradient(circle,#5DCAA5 0 3px,transparent 3.6px) 33px 50%/44px 10px repeat-x;
+    animation:pisca 2.6s steps(2) infinite;}
+  @keyframes pisca{50%{opacity:.5;}}
+  .masc{position:absolute;right:10px;top:-44px;width:48px;height:54px;}
+  .masc svg{width:100%;height:100%;display:block;overflow:visible;}
+  form{background:#F4F1E8;color:#1F2021;border-radius:8px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+  label{display:block;font-size:12px;font-weight:600;color:#5F5E5A;margin-bottom:12px;}
+  input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #CFCBC0;border-radius:6px;background:#fff;color:#1F2021;}
+  input:focus{outline:2px solid #1E6B3A;outline-offset:1px;border-color:#1E6B3A;}
+  .senha{position:relative;}
+  .senha input{padding-right:70px;}
+  .ver{position:absolute;right:6px;bottom:6px;font:inherit;font-size:12.5px;font-weight:600;color:#1E6B3A;background:none;border:0;padding:6px 8px;cursor:pointer;}
+  .entrar{width:100%;margin-top:4px;font:inherit;font-weight:700;font-size:16px;padding:12px;border:0;border-radius:6px;background:#1E6B3A;color:#fff;cursor:pointer;}
+  .entrar[disabled]{opacity:.65;cursor:default;}
+  .msg{min-height:20px;font-size:13px;margin-top:10px;color:#A32D2D;}
+  .msg.ok{color:#1E6B3A;}
+  .nota{font-size:12px;color:#B4B2A9;text-align:center;margin-top:14px;}
+  @media (prefers-reduced-motion:reduce){.luzes{animation:none;}}
+</style>
+<script>
+/* Fora do Apps Script (GitHub Pages): faz o papel do google.script.run chamando o app do Google por fetch.
+   A chamada vai sem cookie da conta Google (credentials: omit), por isso não cai no /u/3/ das várias contas. */
+(function(){
+  if(window.google && google.script && google.script.run) return;
+  if(!/^https?:$/.test(location.protocol)) return;
+  var API = "https://script.google.com/macros/s/AKfycbzu6JiljyE9_TVPX3lTb7EkgjZzX5v7Y4gOWiU9nkMIp5WvDpaCHZOQhpe7SAtgo-mz/exec";
+  var LIMITE = 60000;
+  var FUNCOES = ["entrar", "abrir", "sair", "listar", "salvar", "excluir", "urlPlanilha"];
+  function Chamada(ok, falha){ this._ok = ok; this._falha = falha; }
+  Chamada.prototype.withSuccessHandler = function(fn){ return new Chamada(fn, this._falha); };
+  Chamada.prototype.withFailureHandler = function(fn){ return new Chamada(this._ok, fn); };
+  FUNCOES.forEach(function(nome){
+    Chamada.prototype[nome] = function(){
+      var ok = this._ok, falha = this._falha, args = Array.prototype.slice.call(arguments);
+      var ctrl = window.AbortController ? new AbortController() : null, feito = false;
+      var relogio = setTimeout(function(){ if(ctrl) ctrl.abort(); }, LIMITE);
+      function fim(fn, v){ if(feito) return; feito = true; clearTimeout(relogio); setTimeout(function(){ if(fn) fn(v); }, 0); }
+      fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+                  body: JSON.stringify({fn: nome, args: args}),
+                  credentials: "omit", cache: "no-store", redirect: "follow", signal: ctrl ? ctrl.signal : undefined})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(d){
+          if(d && d.ok) fim(ok, d.r);
+          else fim(falha, new Error((d && d.erro) || "erro no servidor"));
+        })
+        .catch(function(){ fim(falha, new Error("sem conexão com a internet")); });
+    };
+  });
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = new Chamada();
+})();
+</script>
+</head>
+<body>
+<svg class="serra" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 86 L60 60 L120 74 L200 30 L270 66 L340 42 L420 78 L500 34 L580 64 L660 26 L740 60 L820 40 L900 70 L1000 46 L1000 120 L0 120 Z" fill="#FFFFFF" fill-opacity=".05"/></svg>
+<svg class="arvores" viewBox="0 0 180 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#2F6B43" fill-opacity=".38">
+  <rect x="38.5" y="30" width="3" height="70"/><ellipse cx="40" cy="30" rx="29" ry="6.3"/><ellipse cx="40" cy="24.4" rx="18" ry="4.2"/><ellipse cx="23.2" cy="37" rx="12" ry="3.5"/><ellipse cx="56.8" cy="37" rx="12" ry="3.5"/>
+  <rect x="98.5" y="12" width="3" height="88"/><ellipse cx="100" cy="12" rx="37" ry="7.9"/><ellipse cx="100" cy="5" rx="23" ry="5.3"/><ellipse cx="78.9" cy="20.8" rx="15" ry="4.4"/><ellipse cx="121.1" cy="20.8" rx="15" ry="4.4"/>
+  <rect x="153.5" y="40" width="3" height="60"/><ellipse cx="155" cy="40" rx="25" ry="5.4"/><ellipse cx="155" cy="35.2" rx="15.6" ry="3.6"/><ellipse cx="140.6" cy="46" rx="10.2" ry="3"/><ellipse cx="169.4" cy="46" rx="10.2" ry="3"/>
+</g></svg>
+
+<main class="box">
+  <div class="sign">
+    <span class="luzes" aria-hidden="true"></span>
+    <div class="masc" aria-hidden="true"><svg viewBox="346 4 74 82"><path d="M384 78 C352 76 348 30 370 16 C388 6 394 30 381 35 C371 40 370 56 388 62 Z" fill="#9A4E28"/><path d="M372 22 C362 34 364 52 380 64" fill="none" stroke="#C47A45" stroke-width="2" stroke-opacity=".6"/><ellipse cx="398" cy="58" rx="15" ry="21" fill="#A65A30"/><ellipse cx="402" cy="62" rx="8" ry="13" fill="#E8B887"/><circle cx="401" cy="33" r="12" fill="#A65A30"/><path d="M393 25 L395 12 L401 23 Z" fill="#A65A30"/><path d="M395.5 22 L396.3 16 L399 22 Z" fill="#E8B887"/><circle cx="405" cy="31" r="2.3" fill="#1A1A1A"/><circle cx="405.8" cy="30.2" r=".8" fill="#FFFFFF"/><circle cx="412.3" cy="35" r="1.9" fill="#3A1F12"/><ellipse cx="410" cy="52" rx="4.5" ry="7" fill="#6B3B1F" transform="rotate(20 410 52)"/><circle cx="411" cy="47.5" r="2.5" fill="#C48A55"/><ellipse cx="391" cy="79" rx="7" ry="3" fill="#8A4422"/><ellipse cx="406" cy="79" rx="7" ry="3" fill="#8A4422"/></svg></div>
+    <div class="ref">Natal 2026</div>
+    <h1>Monte Verde</h1>
+    <div class="sub">Entre com o seu usuário e senha</div>
+  </div>
+  <form id="f" autocomplete="on" novalidate>
+    <label>Usuário<input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label class="senha">Senha<input id="s" name="password" type="password" autocomplete="current-password" required><button type="button" class="ver" id="ver">Mostrar</button></label>
+    <button type="submit" class="entrar" id="ok">Entrar</button>
+    <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+  </form>
+  <p class="nota">Esqueceu a senha? Fale com o Ítalo.</p>
+</main>
+
+<script>
+(function(){
+  var KEY = "mv2026-token";
+  /* guarda esta tela para voltar a ela ao sair do app ou quando a sessão vencer */
+  if(!window.MV_LOGIN_HTML) window.MV_LOGIN_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  var GAS = !!(window.google && google.script && google.script.run);
+  var f = document.getElementById("f"), u = document.getElementById("u"), s = document.getElementById("s");
+  var ok = document.getElementById("ok"), msg = document.getElementById("msg");
+  function aviso(t, bom){ msg.textContent = t || ""; msg.className = "msg" + (bom ? " ok" : ""); }
+  function limpo(e){ return String(e && e.message || e || "").replace(/^(Exception|Error|Erro):\s*/i, ""); }
+  function ocupado(sim, t){ ok.disabled = sim; ok.textContent = sim ? (t || "Entrando…") : "Entrar"; }
+  function lsGet(){ try{ return localStorage.getItem(KEY) || ""; }catch(e){ return ""; } }
+  function lsSet(v){ try{ if(v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); }catch(e){} }
+  function abrirApp(token, r){
+    lsSet(token);
+    window.MV_SESSAO = {token: token, nome: r.nome};
+    document.open(); document.write(r.html); document.close();
+  }
+  document.getElementById("ver").addEventListener("click", function(){
+    var vis = s.type === "password"; s.type = vis ? "text" : "password"; this.textContent = vis ? "Esconder" : "Mostrar";
+  });
+  f.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(!u.value.trim() || !s.value){ aviso("Preencha o usuário e a senha."); return; }
+    if(!GAS){ aviso("Abra pelo link do app para entrar."); return; }
+    ocupado(true); aviso("");
+    google.script.run
+      .withSuccessHandler(function(r){ abrirApp(r.token, r); })
+      .withFailureHandler(function(e){ ocupado(false); s.value = ""; s.focus(); var m = limpo(e); aviso(/^sem conex/i.test(m) ? "Sem conexão com a internet. Tente de novo." : (m || "Não deu para entrar agora. Tente de novo.")); })
+      .entrar(u.value.trim(), s.value);
+  });
+  if(window.MV_LOGIN_MSG){ aviso(window.MV_LOGIN_MSG); window.MV_LOGIN_MSG = ""; }
+  var t = lsGet();
+  if(GAS && t){
+    ocupado(true, "Abrindo…"); aviso("Abrindo o app…", true);
+    google.script.run
+      .withSuccessHandler(function(r){ abrirApp(t, r); })
+      .withFailureHandler(function(e){
+        ocupado(false);
+        if(/SESSAO/.test(limpo(e))){ lsSet(""); aviso("Sua sessão terminou. Entre de novo."); }
+        else aviso("Sem conexão para abrir o app agora. Recarregue a página quando o sinal voltar.");
+      })
+      .abrir(t);
+  }
+})();
+</script>
+</body>
+</html>
